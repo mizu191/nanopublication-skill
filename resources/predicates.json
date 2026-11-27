@@ -1,0 +1,42 @@
+{
+  "description": "断言关系类型受控词表（predicate）。方向必须与原文一致；每条断言只用一个关系词。",
+  "version": "1.0",
+  "categories": {
+    "causal": {
+      "label": "因果/作用",
+      "terms": ["causes", "induces", "leads_to", "promotes", "inhibits", "suppresses", "prevents", "mediates", "contributes_to", "is_required_for"]
+    },
+    "comparative": {
+      "label": "比较",
+      "terms": ["is_greater_than", "is_less_than", "equals", "exceeds", "is_superior_to", "is_comparable_to", "is_inferior_to"]
+    },
+    "associative": {
+      "label": "关联/独立",
+      "terms": ["correlates_with", "is_associated_with", "is_independent_of", "is_negatively_correlated_with"]
+    },
+    "change": {
+      "label": "变化/调节方向",
+      "terms": ["increases", "decreases", "upregulates", "downregulates", "stabilizes", "restores", "attenuates", "enhances"]
+    },
+    "biological": {
+      "label": "生物分子相互作用",
+      "terms": ["binds_to", "activates", "phosphorylates", "dephosphorylates", "interacts_with", "localizes_to", "expresses", "encodes", "regulates", "cleaves", "transports", "catalyzes", "is_converted_to"]
+    },
+    "attribution": {
+      "label": "归属/构成",
+      "terms": ["is_a", "has_property", "belongs_to", "composed_of", "consists_of", "is_part_of", "is_expressed_in"]
+    },
+    "measurement": {
+      "label": "测量/取值",
+      "terms": ["has_value", "is_measured_as", "has_concentration", "has_rate", "has_temperature", "has_size", "has_count", "has_frequency"]
+    },
+    "method": {
+      "label": "方法/评价",
+      "terms": ["uses_method", "is_compared_with", "was_evaluated_by", "was_measured_in", "was_tested_on", "was_validated_with"]
+    },
+    "reporting": {
+      "label": "报告/展示",
+      "terms": ["reports", "shows", "demonstrates", "observes", "found_in", "detected_in", "is_reported_as"]
+    }
+  }
+}

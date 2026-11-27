@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nanopublication result.json contract",
+  "description": "默认字段字典与 JSON Schema（案例自带 output_contract 时以案例为准）。键名稳定，下游程序可直接 json.load 解析。未报告/无法判断的字段一律填 null，禁止用 0 或空字符串冒充。",
+  "type": "object",
+  "required": ["case_id", "status", "status_reason", "result", "evidence_and_boundaries", "sources"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "案例标识，取自 /input/case.json。"
+    },
+    "input_identity": {
+      "type": "object",
+      "description": "输入标识，保留案例、任务摘要与材料清单。",
+      "properties": {
+        "case_id": {"type": "string"},
+        "task_summary": {"type": "string", "description": "任务要求的一句话概括。"},
+        "materials": {"type": "array", "items": {"type": "string"}, "description": "输入材料文件名或标识。"}
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["success", "partial", "cannot_judge", "refused", "failed"],
+      "description": "运行状态。success=全部断言完成且可核验；partial=部分完成并说明缺口；cannot_judge=材料不足以判断；refused=拒答并说明原因；failed=执行失败。"
+    },
+    "status_reason": {
+      "type": "string",
+      "description": "人类可读的状态原因，写清异常与可人工接管位置。"
+    },
+    "result": {
+      "type": "object",
+      "required": ["summary", "assertions"],
+      "description": "主结果。",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "对任务问题的一段式回答，可为空串当且仅当任务为纯结构化抽取。"
+        },
+        "assertions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nanopublication"},
+          "description": "原子化断言列表，每条可独立判断真假。禁止把整段摘要塞进单条 text。"
+        },
+        "structured_fields": {
+          "type": "object",
+          "description": "任务特定的额外结构化字段（如翻译、抽取表格），键值可为任意 JSON。"
+        }
+      }
+    },
+    "evidence_and_boundaries": {
+      "type": "object",
+      "required": ["locations", "unreported", "uncertain", "conflicts"],
+      "description": "证据与边界。",
+      "properties": {
+        "locations": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "所有关键结论的位置引用汇总，如 'p.3 ¶2 Results'、'Fig.2b'、'Table 1'、'Eq.(4)'。"
+        },
+        "unreported": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "材料中未报告的事项。"
+        },
+        "uncertain": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "无法判断的事项及原因。"
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "材料内部或断言与证据之间的冲突。"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/source"},
+      "description": "来源元数据列表，支持回溯与去重。"
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "整体不确定性说明（可选但建议）。"
+    },
+    "changes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/change"},
+      "description": "变更记录。"
+    },
+    "created_at": {"type": "string", "description": "ISO8601 时间戳。"},
+    "produced_by": {"type": "string", "description": "产出标识，建议 'nanopublication-skill v1.0'。"}
+  },
+  "$defs": {
+    "nanopublication": {
+      "type": "object",
+      "required": ["id", "text", "subject", "predicate", "object", "evidence", "provenance", "confidence", "checks"],
+      "properties": {
+        "id": {"type": "string", "description": "稳定标识，如 A001。"},
+        "text": {"type": "string", "description": "原子化自然语言断言，单一主语+关系+宾语。"},
+        "subject": {
+          "type": "object",
+          "required": ["name", "type"],
+          "properties": {
+            "name": {"type": "string", "description": "主语名称。"},
+            "type": {"type": "string", "description": "主体类型，取自 entity_types.json。"},
+            "qualifier": {"type": ["string", "null"], "description": "主语限定（如物种/条件）。"}
+          }
+        },
+        "predicate": {
+          "type": "string",
+          "description": "受控关系词，取自 predicates.json；方向必须与原文一致。"
+        },
+        "object": {
+          "type": "object",
+          "required": ["name", "type"],
+          "properties": {
+            "name": {"type": "string", "description": "宾语名称/描述。"},
+            "type": {"type": "string", "description": "宾语类型，取自 entity_types.json。"},
+            "value": {"type": ["number", "string", "null"], "description": "数值（如有）。"},
+            "unit": {"type": ["string", "null"], "description": "单位（如有）。"}
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "断言成立的条件与限定（温度、对照组、样本量、显著性等）。"
+        },
+        "scope": {"type": ["string", "null"], "description": "时间/空间/实验范围。"},
+        "negation": {"type": "boolean", "description": "是否为否定断言。"},
+        "evidence": {
+          "type": "object",
+          "required": ["quoted_text", "location", "evidence_type"],
+          "properties": {
+            "quoted_text": {
+              "type": ["string", "null"],
+              "description": "逐字引用的最小充分证据片段；找不到则 null。"
+            },
+            "location": {
+              "type": "object",
+              "properties": {
+                "page": {"type": ["integer", "null"]},
+                "paragraph": {"type": ["integer", "null"], "description": "段落序号（从 1 起）。"},
+                "section": {"type": ["string", "null"]},
+                "figure": {"type": ["string", "null"], "description": "图编号如 'Fig.2b'。"},
+                "table": {"type": ["string", "null"], "description": "表编号如 'Table 1'。"},
+                "equation": {"type": ["string", "null"], "description": "公式编号如 'Eq.(4)'。"}
+              }
+            },
+            "evidence_type": {
+              "type": "string",
+              "enum": ["direct_quote", "numerical_result", "figure", "table", "equation", "indirect_inference"],
+              "description": "证据类型，取自 evidence_types.json。"
+            },
+            "minimality_note": {
+              "type": ["string", "null"],
+              "description": "为何该片段最小且充分；间接推论必须写推理链。"
+            },
+            "verification": {
+              "type": ["object", "null"],
+              "description": "可选的机械定位记录；只能证明引文字符串可定位，不能替代语义支撑检查。",
+              "properties": {
+                "method": {"type": ["string", "null"], "description": "如 exact / nfkc_whitespace / ocr。"},
+                "matched_page": {"type": ["integer", "null"]},
+                "normalized_char_start": {"type": ["integer", "null"]},
+                "normalized_char_end": {"type": ["integer", "null"]},
+                "checker": {"type": ["string", "null"]}
+              }
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "required": ["source_id"],
+          "properties": {
+            "source_id": {"type": "string", "description": "指向 sources[] 中的 source_id。"},
+            "paper_title": {"type": ["string", "null"]},
+            "authors": {"type": "array", "items": {"type": "string"}},
+            "year": {"type": ["integer", "null"]},
+            "doi": {"type": ["string", "null"]},
+            "version": {"type": ["string", "null"], "description": "预印本版本或 published。"}
+          }
+        },
+        "confidence": {
+          "type": "object",
+          "required": ["level", "basis"],
+          "properties": {
+            "level": {"type": "string", "enum": ["high", "medium", "low"]},
+            "basis": {"type": "string", "description": "置信度依据。"}
+          }
+        },
+        "checks": {
+          "type": "object",
+          "required": ["granularity_ok", "evidence_aligned_ok", "subject_unambiguous", "source_complete", "issues"],
+          "properties": {
+            "granularity_ok": {"type": "boolean", "description": "是否满足单一断言粒度。"},
+            "evidence_aligned_ok": {"type": "boolean", "description": "证据是否真正支撑该断言。"},
+            "subject_unambiguous": {"type": "boolean", "description": "主体与关系方向是否无混淆。"},
+            "source_complete": {"type": "boolean", "description": "来源元数据是否齐全。"},
+            "issues": {"type": "array", "items": {"type": "string"}, "description": "质量问题清单。"}
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_id"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "filename": {"type": ["string", "null"]},
+        "paper_title": {"type": ["string", "null"]},
+        "authors": {"type": "array", "items": {"type": "string"}},
+        "year": {"type": ["integer", "null"]},
+        "journal": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "access_path": {"type": ["string", "null"], "description": "文件名或 URL。"},
+        "notes": {"type": ["string", "null"], "description": "如 OCR、版本、无法访问说明。"}
+      }
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "field": {"type": "string"},
+        "from": {},
+        "to": {},
+        "reason": {"type": "string"},
+        "time": {"type": "string"}
+      }
+    }
+  }
+}

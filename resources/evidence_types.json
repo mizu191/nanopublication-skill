@@ -1,0 +1,12 @@
+{
+  "description": "证据类型受控词表（evidence_type）。",
+  "version": "1.0",
+  "types": {
+    "direct_quote": "原文直接陈述该断言，可逐字引用。",
+    "numerical_result": "数值/统计结果（均值、倍数、p 值、置信区间等）支撑该断言。",
+    "figure": "证据在图中，location.figure 写图编号。",
+    "table": "证据在表中，location.table 写表编号。",
+    "equation": "证据在公式中，location.equation 写公式编号。",
+    "indirect_inference": "需从原文推理得到，minimality_note 必须写推理链。"
+  }
+}

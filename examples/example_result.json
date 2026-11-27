@@ -1,0 +1,105 @@
+{
+  "_note": "示意输出（EXAMPLE ONLY），不是平台正式案例结果。正文为演示用虚构内容，仅展示 schema 结构与字段用法。",
+  "case_id": "example-001",
+  "input_identity": {
+    "case_id": "example-001",
+    "task_summary": "提取药物 X 对细胞系活性影响的结论并绑定证据。",
+    "materials": ["example_paper.pdf"]
+  },
+  "status": "success",
+  "status_reason": "示例：全部相关断言已提取并绑定证据，无未解决异常。",
+  "result": {
+    "summary": "论文报告，在 24 h 处理下，药物 X 使 A 细胞系活性随剂量升高而下降，且与对照相比差异显著。",
+    "assertions": [
+      {
+        "id": "A001",
+        "text": "药物 X 使 A 细胞系的活性随剂量升高而下降。",
+        "subject": {"name": "药物 X", "type": "drug", "qualifier": null},
+        "predicate": "decreases",
+        "object": {"name": "A 细胞系活性", "type": "phenotype", "value": null, "unit": null},
+        "conditions": ["处理 24 h", "剂量依赖"],
+        "scope": "体外细胞实验",
+        "negation": false,
+        "evidence": {
+          "quoted_text": "Treatment with drug X for 24 h decreased the viability of A cells in a dose-dependent manner.",
+          "location": {"page": 3, "paragraph": 2, "section": "Results", "figure": "Fig.1c", "table": null, "equation": null},
+          "evidence_type": "direct_quote",
+          "minimality_note": "该句同时给出处理时间、作用方向与剂量依赖，是支撑本断言的最小充分片段。"
+        },
+        "provenance": {
+          "source_id": "S1",
+          "paper_title": "Effect of drug X on cell viability (示例)",
+          "authors": ["Example A", "Example B"],
+          "year": 2024,
+          "doi": null,
+          "version": "published"
+        },
+        "confidence": {"level": "high", "basis": "原文直接陈述且可逐字引用。"},
+        "checks": {
+          "granularity_ok": true,
+          "evidence_aligned_ok": true,
+          "subject_unambiguous": true,
+          "source_complete": true,
+          "issues": []
+        }
+      },
+      {
+        "id": "A002",
+        "text": "药物 X 处理组与对照组相比，A 细胞系活性差异显著。",
+        "subject": {"name": "药物 X 处理组", "type": "condition", "qualifier": null},
+        "predicate": "is_less_than",
+        "object": {"name": "对照组活性", "type": "phenotype", "value": null, "unit": null},
+        "conditions": ["处理 24 h", "p<0.01"],
+        "scope": "体外细胞实验",
+        "negation": false,
+        "evidence": {
+          "quoted_text": "viability was significantly lower in the drug X group than in the control group (p<0.01).",
+          "location": {"page": 3, "paragraph": 3, "section": "Results", "figure": null, "table": null, "equation": null},
+          "evidence_type": "numerical_result",
+          "minimality_note": "该句直接给出组间比较方向与显著性水平。"
+        },
+        "provenance": {
+          "source_id": "S1",
+          "paper_title": "Effect of drug X on cell viability (示例)",
+          "authors": ["Example A", "Example B"],
+          "year": 2024,
+          "doi": null,
+          "version": "published"
+        },
+        "confidence": {"level": "high", "basis": "数值与统计结果直接支撑。"},
+        "checks": {
+          "granularity_ok": true,
+          "evidence_aligned_ok": true,
+          "subject_unambiguous": true,
+          "source_complete": true,
+          "issues": []
+        }
+      }
+    ],
+    "structured_fields": {}
+  },
+  "evidence_and_boundaries": {
+    "locations": ["p.3 ¶2 Results", "p.3 ¶3 Results", "Fig.1c"],
+    "unreported": ["论文未报告药物 X 的半数抑制浓度 IC50。"],
+    "uncertain": [],
+    "conflicts": []
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "filename": "example_paper.pdf",
+      "paper_title": "Effect of drug X on cell viability (示例)",
+      "authors": ["Example A", "Example B"],
+      "year": 2024,
+      "journal": null,
+      "doi": null,
+      "version": "published",
+      "access_path": "example_paper.pdf",
+      "notes": "示意源，非真实论文。"
+    }
+  ],
+  "uncertainty": [],
+  "changes": [],
+  "created_at": "2026-01-01T00:00:00Z",
+  "produced_by": "nanopublication-skill v1.0"
+}

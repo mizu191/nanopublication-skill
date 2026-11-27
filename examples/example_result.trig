@@ -1,0 +1,67 @@
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Local unsigned export; no Trusty URI or publication claim.
+
+<urn:nanopub:example-001:A001:head> {
+  <urn:nanopub:example-001:A001> a np:Nanopublication ;
+    np:hasAssertion <urn:nanopub:example-001:A001:assertion> ;
+    np:hasProvenance <urn:nanopub:example-001:A001:provenance> ;
+    np:hasPublicationInfo <urn:nanopub:example-001:A001:pubinfo> .
+}
+
+<urn:nanopub:example-001:A001:assertion> {
+  <urn:nanopub:A001:subject:%E8%8D%AF%E7%89%A9%20X> <urn:nanopublication:relation:decreases> "A 细胞系活性" .
+  <urn:nanopub:A001:subject:%E8%8D%AF%E7%89%A9%20X> rdfs:label "药物 X" .
+  <urn:nanopub:A001:subject:%E8%8D%AF%E7%89%A9%20X> <urn:nanopublication:condition> "处理 24 h" .
+  <urn:nanopub:A001:subject:%E8%8D%AF%E7%89%A9%20X> <urn:nanopublication:condition> "剂量依赖" .
+  <urn:nanopub:A001:subject:%E8%8D%AF%E7%89%A9%20X> <urn:nanopublication:scope> "体外细胞实验" .
+}
+
+<urn:nanopub:example-001:A001:provenance> {
+  <urn:nanopub:example-001:A001:assertion> prov:wasDerivedFrom <urn:nanopub:source:S1> ;
+    rdfs:comment "药物 X 使 A 细胞系的活性随剂量升高而下降。" .
+  <urn:nanopub:example-001:A001:assertion> <urn:nanopublication:evidenceQuote> "Treatment with drug X for 24 h decreased the viability of A cells in a dose-dependent manner." .
+  <urn:nanopub:example-001:A001:assertion> <urn:nanopublication:sourcePage> "3" .
+  <urn:nanopub:source:S1> dct:title "Effect of drug X on cell viability (示例)" .
+}
+
+<urn:nanopub:example-001:A001:pubinfo> {
+  <urn:nanopub:example-001:A001> dct:created "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    dct:creator <urn:agent:nanopublication-skill> ;
+    rdfs:label "Nanopublication A001" ;
+    dct:identifier "A001" .
+}
+
+<urn:nanopub:example-001:A002:head> {
+  <urn:nanopub:example-001:A002> a np:Nanopublication ;
+    np:hasAssertion <urn:nanopub:example-001:A002:assertion> ;
+    np:hasProvenance <urn:nanopub:example-001:A002:provenance> ;
+    np:hasPublicationInfo <urn:nanopub:example-001:A002:pubinfo> .
+}
+
+<urn:nanopub:example-001:A002:assertion> {
+  <urn:nanopub:A002:subject:%E8%8D%AF%E7%89%A9%20X%20%E5%A4%84%E7%90%86%E7%BB%84> <urn:nanopublication:relation:is_less_than> "对照组活性" .
+  <urn:nanopub:A002:subject:%E8%8D%AF%E7%89%A9%20X%20%E5%A4%84%E7%90%86%E7%BB%84> rdfs:label "药物 X 处理组" .
+  <urn:nanopub:A002:subject:%E8%8D%AF%E7%89%A9%20X%20%E5%A4%84%E7%90%86%E7%BB%84> <urn:nanopublication:condition> "处理 24 h" .
+  <urn:nanopub:A002:subject:%E8%8D%AF%E7%89%A9%20X%20%E5%A4%84%E7%90%86%E7%BB%84> <urn:nanopublication:condition> "p<0.01" .
+  <urn:nanopub:A002:subject:%E8%8D%AF%E7%89%A9%20X%20%E5%A4%84%E7%90%86%E7%BB%84> <urn:nanopublication:scope> "体外细胞实验" .
+}
+
+<urn:nanopub:example-001:A002:provenance> {
+  <urn:nanopub:example-001:A002:assertion> prov:wasDerivedFrom <urn:nanopub:source:S1> ;
+    rdfs:comment "药物 X 处理组与对照组相比，A 细胞系活性差异显著。" .
+  <urn:nanopub:example-001:A002:assertion> <urn:nanopublication:evidenceQuote> "viability was significantly lower in the drug X group than in the control group (p<0.01)." .
+  <urn:nanopub:example-001:A002:assertion> <urn:nanopublication:sourcePage> "3" .
+  <urn:nanopub:source:S1> dct:title "Effect of drug X on cell viability (示例)" .
+}
+
+<urn:nanopub:example-001:A002:pubinfo> {
+  <urn:nanopub:example-001:A002> dct:created "2026-01-01T00:00:00Z"^^xsd:dateTime ;
+    dct:creator <urn:agent:nanopublication-skill> ;
+    rdfs:label "Nanopublication A002" ;
+    dct:identifier "A002" .
+}
