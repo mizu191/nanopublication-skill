@@ -1,6 +1,6 @@
 # Nanopublication 科研阅读 Skill — 使用与方法说明
 
-公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.2，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
+公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.3，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
 
 公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.1，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
 
@@ -41,9 +41,9 @@ examples/example_result.json  最小调用示例：示意输出（标注为示�
 2. 执行期读 `/input/case.json`（含 `case_id`、可能的 `output_contract`）与 `/input/task.md`（任务要求）。**案例自带字段契约优先，禁止用默认 schema 覆盖或改名。**
 3. 按 SKILL.md §3 工作流：识别边界 → 取全文（PDF 文本提取 / 无文本层则 OCR）→ 定位片段 → 拆分断言 → 绑定证据 → 补来源 → 质量检查。
 4. 写 `/app/output/result.json`，必须含 `case_id` 与全部原输出契约字段。
-5. 建页/段落索引：`python /skills/weekly-skill/scripts/index_pdf.py /input/论文.pdf --source-id S1 --out /app/work/pages.jsonl --manifest /app/work/source-manifest.json`；无文本层会失败并提示 OCR。
-6. 结构/契约自检：`python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --case /input/case.json`；有页文本时加 `--pages /app/work/pages.jsonl --annotate` 核验引文并写入实际页码、规范化偏移和引文哈希。0 个错误才可交付。
-7. 任务允许附加产物时，可运行 `python /skills/weekly-skill/scripts/export_trig.py /app/output/result.json /app/output/nanopublications.trig` 导出四图结构；不声称签名或网络发布，也不要把静态 `.trig` 放进 Skill 资源包。
+5. 可选索引（确有帮助时）：`python /skills/weekly-skill/scripts/index_pdf.py <实际文件路径> --source-id S1 --out /app/work/pages.jsonl --manifest /app/work/source-manifest.json`；失败只记录一次并回退到直接阅读，不阻断主任务。
+6. 结构/契约自检：`python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --case /input/case.json`；仅在契约允许附加 `verification` 字段时加 `--pages /app/work/pages.jsonl --annotate`。0 个错误才可交付。
+7. 仅任务明确要求 RDF/TriG 时运行 `export_trig.py`；一般阅读问答不生成附加文件，也不要把静态 `.trig` 放进 Skill 资源包。
 
 ## 4. 输入输出解释
 

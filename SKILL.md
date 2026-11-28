@@ -25,18 +25,20 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 1. `case.json` / `task.md` 明示的 `output_contract`、字段名、层级与格式优先。
 2. 原样保留全部约定字段，尤其 `case_id`；不得改名、删除或把必填字段额外套进自建层级。
 3. 仅当案例未规定结构时，使用 §9 的默认结构与 `resources/schema.json`。若案例规定不同键名，把断言、证据、来源映射到其指定键；不得因套用默认 schema 而漏掉原字段。
-4. 只有任务允许附加产物时才写 `nanopublications.trig`；它不能替代 `result.json`。
+4. 仅当案例明确允许附加字段/产物时，才添加 `verification`、文件哈希或 `nanopublications.trig`；它们不能替代 `result.json`，也不得影响原契约字段。
 
 ## 3. 八步工作流
 
 1. **列边界**：复述要回答的问题、材料清单、输出字段与排除范围；先保存含全部必填字段的诚实骨架，标注未完成项。
-2. **取全文并建索引**：用 PDF 文本工具提取，保留页分隔；无文本层走 OCR。优先运行 `python /skills/weekly-skill/scripts/index_pdf.py /input/论文.pdf --source-id S1 --out /app/work/pages.jsonl --manifest /app/work/source-manifest.json`。该脚本生成逐页文本、页内段落 ID、源文件 SHA-256 与页数；空文本层会明确失败，不得伪造成已读取。多来源分别使用 S1、S2…。
+2. **取全文**：先按 `case.json` 的材料路径找到实际文件，用 PDF 文本工具提取并保留页分隔；无文本层走 OCR。不得把示例路径当作真实文件名。可选索引器仅在确有帮助时运行：`python /skills/weekly-skill/scripts/index_pdf.py <case.json中的实际文件路径> --source-id S1 --out /app/work/pages.jsonl --manifest /app/work/source-manifest.json`。索引失败不阻断主任务，记录原因后直接阅读已提取文本。
 3. **建覆盖清单**：按任务列出必须覆盖的结论/实体/数值/问题子项；扫描摘要、结果、讨论、图表标题和表注，不只读摘要。
 4. **拆断言**：按 §4 拆成原子断言，保留条件、比较基准、数值与不确定性措辞。
 5. **绑证据**：按 §5 逐字引用最小充分片段并定位；间接推论写明推理链。
 6. **补来源**：只记录实际材料中可见的标题、作者、年份、DOI、版本与路径；未知填 `null`。
 7. **质量门禁**：执行 §7；先修正再导出。无法用脚本判定的语义检查须人工逐条完成，不得把所有 `checks` 机械设为 `true`。
 8. **导出**：按案例契约写 UTF-8 JSON（禁止 Markdown 代码围栏、NaN、注释和尾逗号），运行校验，必要时保存部分结果及原因。
+
+**主任务优先**：可选索引、机械注解、RDF 导出均不得挤占核心阅读与复核。每种可选工具最多尝试一次；失败即记录并回退，不反复调试。任何情况下先交付完整、诚实的 `result.json`，再考虑附加产物。
 
 ## 4. 拆得细：原子断言规则
 
@@ -64,7 +66,7 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 
 ### 可选机械核验
 
-页文本存在时运行：
+页文本存在、且案例契约允许附加 `verification` 字段时才运行：
 
 ```sh
 python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --pages /app/work/pages.jsonl --annotate
@@ -78,7 +80,7 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --pag
 
 语义上区分三层：**assertion**（科学主张）、**provenance**（主张来自哪篇论文/哪段证据）、**publication info**（本次结构化结果的创建时间、创建者与版本）。不得把 Skill 创建者写成原论文作者。
 
-任务允许附加产物时，可运行：
+仅当任务明确要求 RDF/TriG 或额外机器可读导出时才运行；一般阅读问答不要生成：
 
 ```sh
 python /skills/weekly-skill/scripts/export_trig.py /app/output/result.json /app/output/nanopublications.trig
@@ -88,7 +90,7 @@ python /skills/weekly-skill/scripts/export_trig.py /app/output/result.json /app/
 
 ## 7. 质量门禁
 
-1. **完成度**：逐一对照任务与覆盖清单；答案非空、所有子问题有结论或明确的未报告/无法判断。
+1. **完成度**：逐一对照任务与覆盖清单；答案非空、所有子问题有结论或明确的未报告/无法判断。`summary` 中的每个实质性主张都必须能在断言列表中找到对应项，不得在摘要里新增无证据的因果、数值或推广结论。
 2. **契约**：`case_id` 一致；原 `output_contract` 字段无缺失、无改名；JSON 可解析。
 3. **粒度**：无一条断言塞多个独立关系；并列/因果已拆。
 4. **证据**：引文逐字且最小充分；主体、方向、条件、数值与断言一致；间接推论不标高置信度。
@@ -134,7 +136,7 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
   "uncertainty": [],
   "changes": [],
   "created_at": "ISO8601",
-  "produced_by": "nanopublication-skill v1.2"
+  "produced_by": "nanopublication-skill v1.3"
 }
 ```
 
@@ -145,4 +147,4 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
 - 最小输入/示意输出：`/skills/weekly-skill/examples/example_task.md`、`example_result.json`；它们是**合成示例，不是正式案例结果**。
 - 20 条拆分与去重示范：`resources/assertion_examples.md`；6 类任务模板：`resources/question_set.md`。
 - 校验器、文档索引器和 TriG 导出器仅用 Python 标准库；PDF 文本提取使用预装 Poppler `pdftotext`，无文本层时使用平台 OCR。
-- 版本 v1.2；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
+- 版本 v1.3；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
