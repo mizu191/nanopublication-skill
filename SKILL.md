@@ -30,7 +30,7 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 ## 3. 八步工作流
 
 1. **列边界**：复述要回答的问题、材料清单、输出字段与排除范围；先保存含全部必填字段的诚实骨架，标注未完成项。
-2. **取全文**：用 PDF 文本工具提取，保留页分隔；无文本层走 OCR。将页文本保存为 `/app/work/pages.jsonl`（每行 `{"page":1,"text":"..."}`）供证据核验。
+2. **取全文并建索引**：用 PDF 文本工具提取，保留页分隔；无文本层走 OCR。优先运行 `python /skills/weekly-skill/scripts/index_pdf.py /input/论文.pdf --source-id S1 --out /app/work/pages.jsonl --manifest /app/work/source-manifest.json`。该脚本生成逐页文本、页内段落 ID、源文件 SHA-256 与页数；空文本层会明确失败，不得伪造成已读取。多来源分别使用 S1、S2…。
 3. **建覆盖清单**：按任务列出必须覆盖的结论/实体/数值/问题子项；扫描摘要、结果、讨论、图表标题和表注，不只读摘要。
 4. **拆断言**：按 §4 拆成原子断言，保留条件、比较基准、数值与不确定性措辞。
 5. **绑证据**：按 §5 逐字引用最小充分片段并定位；间接推论写明推理链。
@@ -54,7 +54,7 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 ## 5. 对得上：证据绑定与逐字核验
 
 - `evidence.quoted_text` 是**逐字复制**的最小充分片段，不得翻译、润色、拼合两个不相邻句子或改动数字。
-- `evidence.location` 至少给 `source_id` 对应来源与 `page`；有则补 `paragraph`、`section`、`figure/table/equation`。跨页证据使用多个证据对象或明确页范围，不伪造单页引文。
+- `evidence.location` 至少给 `source_id` 对应来源与 `page`；`paragraph` 明确定义为**该页内从 1 起的段落序号**，同时给稳定 `paragraph_id`（如 `S1:p3:para2`）。有则补 `section`、`figure/table/equation`。跨页证据使用多个证据对象或明确页范围，不伪造单页引文。
 - `evidence_type`：`direct_quote` / `numerical_result` / `figure` / `table` / `equation` / `indirect_inference`。
 - 间接推论在 `minimality_note` 写出推理链，`confidence.level` 不得为 `high`。
 - 找到多个候选片段时，选足以支撑主体、关系方向、条件与数值的最短者；删掉任何必需条件都不算最小充分。
@@ -67,14 +67,14 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 页文本存在时运行：
 
 ```sh
-python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --pages /app/work/pages.jsonl
+python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --pages /app/work/pages.jsonl --annotate
 ```
 
-脚本会检查规范化后的引文是否出现在声明页。匹配失败必须回原文修正，不得只删校验步骤。脚本只能核验“字符串可定位”，语义支撑仍需逐条人工检查。
+脚本会检查规范化后的引文是否出现在声明页。全部检查通过且使用 `--annotate` 时，回写匹配页、规范化字符区间和引文 SHA-256；这些只证明“字符串可定位”，`semantic_support` 保持 `not_assessed`，语义支撑仍需逐条人工检查。匹配失败必须回原文修正，不得只删校验步骤。
 
 ## 6. 追得回：来源与 Nanopublication 层次
 
-每条断言的 `provenance.source_id` 必须能解析到 `sources[]`；`sources[]` 至少记录实际文件名/URL。论文标题、作者、年份、期刊、DOI、版本可从材料确认则填，否则 `null`。来源链为：断言 → 证据位置 → 来源条目 → 实际文件。
+每条断言的 `provenance.source_id` 必须能解析到 `sources[]`；`sources[]` 至少记录实际文件名/URL。将索引 manifest 中真实的 `sha256`、`page_count`、`text_extraction` 合入对应来源，便于版本复核。论文标题、作者、年份、期刊、DOI、版本可从材料确认则填，否则 `null`。来源链为：断言 → 证据位置/稳定段落 ID → 来源条目与文件哈希 → 实际文件。
 
 语义上区分三层：**assertion**（科学主张）、**provenance**（主张来自哪篇论文/哪段证据）、**publication info**（本次结构化结果的创建时间、创建者与版本）。不得把 Skill 创建者写成原论文作者。
 
@@ -134,7 +134,7 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
   "uncertainty": [],
   "changes": [],
   "created_at": "ISO8601",
-  "produced_by": "nanopublication-skill v1.1"
+  "produced_by": "nanopublication-skill v1.2"
 }
 ```
 
@@ -144,5 +144,5 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
 
 - 最小输入/示意输出：`/skills/weekly-skill/examples/example_task.md`、`example_result.json`；它们是**合成示例，不是正式案例结果**。
 - 20 条拆分与去重示范：`resources/assertion_examples.md`；6 类任务模板：`resources/question_set.md`。
-- 校验器和 TriG 导出器仅用 Python 标准库；PDF 文本提取与 OCR 依赖平台工具。
-- 版本 v1.1；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
+- 校验器、文档索引器和 TriG 导出器仅用 Python 标准库；PDF 文本提取使用预装 Poppler `pdftotext`，无文本层时使用平台 OCR。
+- 版本 v1.2；公开仓库链接见提交目录根 `GITHUB_URL.txt`。

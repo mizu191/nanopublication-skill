@@ -10,6 +10,7 @@ whose pages are separated by form-feed (\\f). Quote matching uses NFKC and
 whitespace normalization. This verifies string location, not semantic support.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -65,10 +66,16 @@ def contract_fields(case):
     for key in ("required", "fields"):
         value = contract.get(key)
         if isinstance(value, list):
-            return [x if isinstance(x, str) else x.get("name")
-                    for x in value if isinstance(x, (str, dict))]
+            result = []
+            for item in value:
+                if isinstance(item, str):
+                    result.append(item)
+                elif isinstance(item, dict) and item.get("name") and item.get("required", True) is not False:
+                    result.append(item["name"])
+            return result
         if isinstance(value, dict):
-            return list(value)
+            return [name for name, spec in value.items()
+                    if not isinstance(spec, dict) or spec.get("required", True) is not False]
     metadata = {"$schema", "title", "description", "type", "properties",
                 "required", "additionalProperties", "$defs"}
     plain = [k for k in contract if k not in metadata]
@@ -116,6 +123,8 @@ def main():
     parser.add_argument("--pages", type=Path)
     parser.add_argument("--resources", type=Path, default=default_resources)
     parser.add_argument("--assertions-path", default="result.assertions")
+    parser.add_argument("--annotate", action="store_true",
+                        help="on full success, write verified page/offset/quote hashes into result JSON")
     args = parser.parse_args()
     resources = args.resources_positional or args.resources
     errors, warnings = [], []
@@ -269,6 +278,7 @@ def main():
                 errors.append(f"{label}.checks.issues must be a list")
 
     pages = {}
+    annotations = []
     if args.pages:
         try:
             pages = load_pages(args.pages)
@@ -289,6 +299,17 @@ def main():
                 continue
             normalized_quote = normalize(quote)
             if page in pages and normalized_quote in normalize(pages[page]):
+                normalized_page = normalize(pages[page])
+                start = normalized_page.find(normalized_quote)
+                annotations.append((evidence, {
+                    "method": "nfkc_whitespace",
+                    "matched_page": page,
+                    "normalized_char_start": start,
+                    "normalized_char_end": start + len(normalized_quote),
+                    "quote_sha256": hashlib.sha256(normalized_quote.encode("utf-8")).hexdigest(),
+                    "checker": "validate_np.py v1.2",
+                    "semantic_support": "not_assessed",
+                }))
                 continue
             found = [p for p, text in pages.items()
                      if normalized_quote in normalize(text)]
@@ -304,6 +325,12 @@ def main():
             print(f"ERROR: {error}", file=sys.stderr)
         print(f"{len(errors)} error(s), {len(warnings)} warning(s)", file=sys.stderr)
         return 1
+    if args.annotate:
+        for evidence, verification in annotations:
+            evidence["verification"] = verification
+        args.result.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
+                               encoding="utf-8")
+        print(f"Annotated {len(annotations)} evidence quote(s) with mechanical verification")
     print(f"OK: {args.result}; assertions={len(assertions)}; "
           f"pages_checked={len(pages)}; warnings={len(warnings)}")
     return 0

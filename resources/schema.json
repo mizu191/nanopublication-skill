@@ -140,8 +140,10 @@
             "location": {
               "type": "object",
               "properties": {
+                "source_id": {"type": ["string", "null"], "description": "该证据所属来源，与 sources[] 对应。"},
                 "page": {"type": ["integer", "null"]},
-                "paragraph": {"type": ["integer", "null"], "description": "段落序号（从 1 起）。"},
+                "paragraph": {"type": ["integer", "null"], "description": "页内段落序号（从 1 起），不是全书跨页混排序号。"},
+                "paragraph_id": {"type": ["string", "null"], "description": "稳定段落标识，建议 source_id:p页码:para序号，如 S1:p3:para2。"},
                 "section": {"type": ["string", "null"]},
                 "figure": {"type": ["string", "null"], "description": "图编号如 'Fig.2b'。"},
                 "table": {"type": ["string", "null"], "description": "表编号如 'Table 1'。"},
@@ -165,7 +167,9 @@
                 "matched_page": {"type": ["integer", "null"]},
                 "normalized_char_start": {"type": ["integer", "null"]},
                 "normalized_char_end": {"type": ["integer", "null"]},
-                "checker": {"type": ["string", "null"]}
+                "checker": {"type": ["string", "null"]},
+                "quote_sha256": {"type": ["string", "null"], "description": "规范化引文的 SHA-256。"},
+                "semantic_support": {"type": ["string", "null"], "description": "机械检查不判定语义支撑时填 not_assessed。"}
               }
             }
           }
@@ -216,6 +220,9 @@
         "doi": {"type": ["string", "null"]},
         "version": {"type": ["string", "null"]},
         "access_path": {"type": ["string", "null"], "description": "文件名或 URL。"},
+        "sha256": {"type": ["string", "null"], "description": "实际源文件的 SHA-256，用于版本复核。"},
+        "page_count": {"type": ["integer", "null"], "description": "实际提取页数。"},
+        "text_extraction": {"type": ["string", "null"], "description": "文本提取方法，如 pdftotext -layout 或 OCR。"},
         "notes": {"type": ["string", "null"], "description": "如 OCR、版本、无法访问说明。"}
       }
     },
