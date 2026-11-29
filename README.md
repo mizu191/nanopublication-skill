@@ -1,6 +1,6 @@
 # Nanopublication 科研阅读 Skill — 使用与方法说明
 
-公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.4，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
+公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.5，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
 
 ## 1. 这是什么
 

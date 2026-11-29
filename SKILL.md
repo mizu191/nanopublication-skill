@@ -1,5 +1,5 @@
 ---
-name: nanopublication
+name: weekly-skill
 description: 科研论文/文献阅读与知识结构化工具。任务涉及论文阅读、解析、结论提取、断言拆分、证据核验、来源检索、翻译问答或知识结构化，且要求“回答问题也给出依据”时使用。把结论拆成可独立判断真假的原子断言（Nanopublication），为每条断言绑定逐字的最小充分证据和页码/段落/图表/公式定位，记录来源与不确定性，输出严格服从案例 output_contract 的可解析 JSON。适用于阅读题、论文解析、问答、提取、翻译、核验；不用于与文献无关的纯计算、纯绘图或纯代码调试。
 ---
 
@@ -139,7 +139,7 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
   "uncertainty": [],
   "changes": [],
   "created_at": "ISO8601",
-  "produced_by": "nanopublication-skill v1.4"
+  "produced_by": "nanopublication-skill v1.5"
 }
 ```
 
@@ -150,4 +150,4 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
 - 最小输入/示意输出：`/skills/weekly-skill/examples/example_task.md`、`example_result.json`；它们是**合成示例，不是正式案例结果**。
 - 20 条拆分与去重示范：`resources/assertion_examples.md`；6 类任务模板：`resources/question_set.md`。
 - 校验器、文档索引器和 TriG 导出器仅用 Python 标准库；PDF 文本提取使用预装 Poppler `pdftotext`，无文本层时使用平台 OCR。
-- 版本 v1.4；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
+- 版本 v1.5；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
