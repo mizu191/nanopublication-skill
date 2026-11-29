@@ -307,7 +307,7 @@ def main():
                     "normalized_char_start": start,
                     "normalized_char_end": start + len(normalized_quote),
                     "quote_sha256": hashlib.sha256(normalized_quote.encode("utf-8")).hexdigest(),
-                    "checker": "validate_np.py v1.2",
+                    "checker": "validate_np.py v1.4",
                     "semantic_support": "not_assessed",
                 }))
                 continue

@@ -1,8 +1,6 @@
 # Nanopublication 科研阅读 Skill — 使用与方法说明
 
-公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.3，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
-
-公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.1，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
+公开仓库：<https://github.com/mizu191/nanopublication-skill>。当前版本 v1.4，采用 MIT License。示例为合成示意，不是任何平台的正式案例答案。
 
 ## 1. 这是什么
 
@@ -56,7 +54,7 @@ examples/example_result.json  最小调用示例：示意输出（标注为示�
 
 - **断言拆分**：单一主语+关系+宾语；拆分并列与因果链；保留条件、数值、单位；保持关系方向。
 - **证据最小充分性**：`quoted_text` 逐字引用最短支撑片段；无法支撑则 `null` + 降置信度 + 列入 uncertain。
-- **受控词表**：关系、主体类型、证据类型均来自 `resources/*.json`，保证可解析与可比较。
+- **受控词表**：关系、主体类型、证据类型均来自 `resources/*.json`；`predicates.json` 与 `entity_types.json` 带中文释义/同义词，用于把中文原文措辞可靠映射到规范术语，保证可解析与可比较。
 - **质量检查**：过宽、证据不足、关系方向错误、主体混淆、来源缺失五类，判定标准见 `resources/quality_checks.md`。
 
 ## 6. 适用场景与限制
@@ -68,10 +66,6 @@ examples/example_result.json  最小调用示例：示意输出（标注为示�
 
 - 扫描版无文本层 → OCR + 记录不确定性；原文无法访问 → `status=partial/refused` + 原因；断言找不到支撑 → `confidence=low` + `quoted_text=null`；断言与证据冲突 → 写 `conflicts`；字段缺失 → `null` + 列入 `unreported`。
 - 自查：先跑 `scripts/validate_np.py`；再抽查 1 条断言能否按 `evidence.location` 回到原文；核对 `predicate` 方向与原文一致。
-
-## 8. 形式规范参考
-
-TriG 导出采用 assertion、provenance、publication info 与 Head 四图结构；本仓库只生成本地未签名文件，不生成 Trusty URI，也不声称已发布到 Nanopublication 网络。结构定义见 [Nanopublication Guidelines](https://nanopub.net/docs/guidelines)。
 
 ## 8. 形式规范参考
 

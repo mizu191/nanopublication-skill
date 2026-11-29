@@ -1,42 +1,218 @@
 {
-  "description": "断言关系类型受控词表（predicate）。方向必须与原文一致；每条断言只用一个关系词。",
-  "version": "1.0",
+  "description": "断言关系类型受控词表（predicate）。方向必须与原文一致；每条断言只用一个关系词。zh 与 synonyms 用于把中文原文措辞可靠地映射到规范关系词；无法确定方向时宁可用较弱的 reporting/associative 词，不要臆造因果。",
+  "version": "1.4",
   "categories": {
     "causal": {
       "label": "因果/作用",
-      "terms": ["causes", "induces", "leads_to", "promotes", "inhibits", "suppresses", "prevents", "mediates", "contributes_to", "is_required_for"]
+      "terms": ["causes", "induces", "leads_to", "promotes", "inhibits", "suppresses", "prevents", "mediates", "contributes_to", "is_required_for"],
+      "zh": {
+        "causes": "导致",
+        "induces": "诱导",
+        "leads_to": "导致",
+        "promotes": "促进",
+        "inhibits": "抑制",
+        "suppresses": "抑制",
+        "prevents": "防止",
+        "mediates": "介导",
+        "contributes_to": "参与/促成",
+        "is_required_for": "是…所必需的"
+      },
+      "synonyms": {
+        "causes": ["导致", "引起", "造成"],
+        "induces": ["诱导", "诱发", "引发"],
+        "leads_to": ["导致", "进而"],
+        "promotes": ["促进", "增强", "提升"],
+        "inhibits": ["抑制", "阻断", "降低"],
+        "suppresses": ["压制", "抑制"],
+        "prevents": ["防止", "预防", "阻止"],
+        "mediates": ["介导"],
+        "contributes_to": ["参与", "有助于"],
+        "is_required_for": ["是…所必需的", "是…必要条件"]
+      }
     },
     "comparative": {
       "label": "比较",
-      "terms": ["is_greater_than", "is_less_than", "equals", "exceeds", "is_superior_to", "is_comparable_to", "is_inferior_to"]
+      "terms": ["is_greater_than", "is_less_than", "equals", "exceeds", "is_superior_to", "is_comparable_to", "is_inferior_to"],
+      "zh": {
+        "is_greater_than": "大于",
+        "is_less_than": "小于",
+        "equals": "等于",
+        "exceeds": "超过",
+        "is_superior_to": "优于",
+        "is_comparable_to": "与…相当",
+        "is_inferior_to": "劣于"
+      },
+      "synonyms": {
+        "is_greater_than": ["大于", "高于", "多于"],
+        "is_less_than": ["小于", "低于", "少于"],
+        "equals": ["等于", "相同"],
+        "exceeds": ["超过", "高于"],
+        "is_superior_to": ["优于", "好于"],
+        "is_comparable_to": ["与…相当", "与…可比", "无显著差异"],
+        "is_inferior_to": ["劣于", "差于"]
+      }
     },
     "associative": {
       "label": "关联/独立",
-      "terms": ["correlates_with", "is_associated_with", "is_independent_of", "is_negatively_correlated_with"]
+      "terms": ["correlates_with", "is_associated_with", "is_independent_of", "is_negatively_correlated_with"],
+      "zh": {
+        "correlates_with": "与…相关",
+        "is_associated_with": "与…相关",
+        "is_independent_of": "与…无关",
+        "is_negatively_correlated_with": "与…负相关"
+      },
+      "synonyms": {
+        "correlates_with": ["与…相关", "与…呈相关"],
+        "is_associated_with": ["与…相关", "与…关联", "伴随"],
+        "is_independent_of": ["与…无关", "独立于"],
+        "is_negatively_correlated_with": ["与…负相关"]
+      }
     },
     "change": {
       "label": "变化/调节方向",
-      "terms": ["increases", "decreases", "upregulates", "downregulates", "stabilizes", "restores", "attenuates", "enhances"]
+      "terms": ["increases", "decreases", "upregulates", "downregulates", "stabilizes", "restores", "attenuates", "enhances"],
+      "zh": {
+        "increases": "升高",
+        "decreases": "降低",
+        "upregulates": "上调",
+        "downregulates": "下调",
+        "stabilizes": "稳定",
+        "restores": "恢复",
+        "attenuates": "减弱",
+        "enhances": "增强"
+      },
+      "synonyms": {
+        "increases": ["升高", "增加", "上升", "上调"],
+        "decreases": ["降低", "减少", "下降", "下调"],
+        "upregulates": ["上调", "表达上调"],
+        "downregulates": ["下调", "表达下调"],
+        "stabilizes": ["稳定", "保持稳定"],
+        "restores": ["恢复", "挽回"],
+        "attenuates": ["减弱", "减轻", "缓解"],
+        "enhances": ["增强", "加强", "提升"]
+      }
     },
     "biological": {
       "label": "生物分子相互作用",
-      "terms": ["binds_to", "activates", "phosphorylates", "dephosphorylates", "interacts_with", "localizes_to", "expresses", "encodes", "regulates", "cleaves", "transports", "catalyzes", "is_converted_to"]
+      "terms": ["binds_to", "activates", "phosphorylates", "dephosphorylates", "interacts_with", "localizes_to", "expresses", "encodes", "regulates", "cleaves", "transports", "catalyzes", "is_converted_to"],
+      "zh": {
+        "binds_to": "结合",
+        "activates": "激活",
+        "phosphorylates": "磷酸化",
+        "dephosphorylates": "去磷酸化",
+        "interacts_with": "与…相互作用",
+        "localizes_to": "定位到",
+        "expresses": "表达",
+        "encodes": "编码",
+        "regulates": "调控",
+        "cleaves": "剪切",
+        "transports": "转运",
+        "catalyzes": "催化",
+        "is_converted_to": "转化为"
+      },
+      "synonyms": {
+        "binds_to": ["结合", "与…结合", "绑定"],
+        "activates": ["激活", "活化"],
+        "phosphorylates": ["磷酸化"],
+        "dephosphorylates": ["去磷酸化"],
+        "interacts_with": ["与…相互作用", "与…互作"],
+        "localizes_to": ["定位到", "定位于"],
+        "expresses": ["表达"],
+        "encodes": ["编码"],
+        "regulates": ["调控", "调节"],
+        "cleaves": ["剪切", "切割"],
+        "transports": ["转运", "运输"],
+        "catalyzes": ["催化"],
+        "is_converted_to": ["转化为", "转变为"]
+      }
     },
     "attribution": {
       "label": "归属/构成",
-      "terms": ["is_a", "has_property", "belongs_to", "composed_of", "consists_of", "is_part_of", "is_expressed_in"]
+      "terms": ["is_a", "has_property", "belongs_to", "composed_of", "consists_of", "is_part_of", "is_expressed_in"],
+      "zh": {
+        "is_a": "是一种",
+        "has_property": "具有…性质",
+        "belongs_to": "属于",
+        "composed_of": "由…组成",
+        "consists_of": "由…组成",
+        "is_part_of": "是…的一部分",
+        "is_expressed_in": "在…中表达"
+      },
+      "synonyms": {
+        "is_a": ["是一种", "属于"],
+        "has_property": ["具有", "拥有"],
+        "belongs_to": ["属于"],
+        "composed_of": ["由…组成", "由…构成"],
+        "consists_of": ["由…组成"],
+        "is_part_of": ["是…的一部分"],
+        "is_expressed_in": ["在…中表达"]
+      }
     },
     "measurement": {
       "label": "测量/取值",
-      "terms": ["has_value", "is_measured_as", "has_concentration", "has_rate", "has_temperature", "has_size", "has_count", "has_frequency"]
+      "terms": ["has_value", "is_measured_as", "has_concentration", "has_rate", "has_temperature", "has_size", "has_count", "has_frequency"],
+      "zh": {
+        "has_value": "取值为",
+        "is_measured_as": "测得为",
+        "has_concentration": "浓度为",
+        "has_rate": "速率为",
+        "has_temperature": "温度为",
+        "has_size": "大小为",
+        "has_count": "数量为",
+        "has_frequency": "频率为"
+      },
+      "synonyms": {
+        "has_value": ["取值为", "为", "是"],
+        "is_measured_as": ["测得", "测定为"],
+        "has_concentration": ["浓度为"],
+        "has_rate": ["速率为", "率为"],
+        "has_temperature": ["温度为"],
+        "has_size": ["大小为", "尺寸为"],
+        "has_count": ["数量为", "计数为"],
+        "has_frequency": ["频率为", "发生率为"]
+      }
     },
     "method": {
       "label": "方法/评价",
-      "terms": ["uses_method", "is_compared_with", "was_evaluated_by", "was_measured_in", "was_tested_on", "was_validated_with"]
+      "terms": ["uses_method", "is_compared_with", "was_evaluated_by", "was_measured_in", "was_tested_on", "was_validated_with"],
+      "zh": {
+        "uses_method": "使用…方法",
+        "is_compared_with": "与…比较",
+        "was_evaluated_by": "由…评价",
+        "was_measured_in": "在…中测量",
+        "was_tested_on": "在…上测试",
+        "was_validated_with": "用…验证"
+      },
+      "synonyms": {
+        "uses_method": ["使用…方法", "采用"],
+        "is_compared_with": ["与…比较", "对比"],
+        "was_evaluated_by": ["由…评价", "评估"],
+        "was_measured_in": ["在…中测量", "测定于"],
+        "was_tested_on": ["在…上测试", "检验于"],
+        "was_validated_with": ["用…验证", "经…验证"]
+      }
     },
     "reporting": {
       "label": "报告/展示",
-      "terms": ["reports", "shows", "demonstrates", "observes", "found_in", "detected_in", "is_reported_as"]
+      "terms": ["reports", "shows", "demonstrates", "observes", "found_in", "detected_in", "is_reported_as"],
+      "zh": {
+        "reports": "报告",
+        "shows": "显示",
+        "demonstrates": "表明",
+        "observes": "观察到",
+        "found_in": "在…中发现",
+        "detected_in": "在…中检测到",
+        "is_reported_as": "报告为"
+      },
+      "synonyms": {
+        "reports": ["报告", "报道"],
+        "shows": ["显示", "表明"],
+        "demonstrates": ["表明", "证明"],
+        "observes": ["观察到", "发现"],
+        "found_in": ["在…中发现", "发现于"],
+        "detected_in": ["在…中检测到"],
+        "is_reported_as": ["报告为", "报道为"]
+      }
     }
   }
 }

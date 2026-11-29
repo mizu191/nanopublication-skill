@@ -52,10 +52,13 @@ description: 科研论文/文献阅读与知识结构化工具。任务涉及论
 - 强度不改：`提示/可能/相关` 不改成 `证实/必然/因果`；`不显著` 不等于 `证明无效`。
 - 引文观点与作者结论分开：若原文只是转述他人研究，主体标为该被引研究，不冒充本文实验结果。
 - 不编造：原文没有的数值、机制、作者、DOI 不补；未报告就明确写未报告。
+- 映射关系词：把中文措辞按 `predicates.json` 的 `zh`/`synonyms` 映射到规范 `predicate`，方向必须一致。被动句（如“Y 被 X 抑制”）主语是 Y；若用 `inhibits`，主语必须是 X，否则换方向词或改写主体，不得把“被抑制”写成“促进”。
+- 映射主体类型：把中文实体按 `entity_types.json` 的 `zh` 归入规范 `type`；拿不准用 `other`，不要为填表而误归类。
 
 ## 5. 对得上：证据绑定与逐字核验
 
 - `evidence.quoted_text` 是**逐字复制**的最小充分片段，不得翻译、润色、拼合两个不相邻句子或改动数字。
+- **可定位必检**：只要已获得页文本，`quoted_text` 就必须能在声明页文本中定位（允许空白/Unicode 规范化）。找不到就修正引文，或按“找不到支撑片段”处理；禁止保留一个无法回原文的引用。此检查是轻量的，不依赖索引脚本。
 - `evidence.location` 至少给 `source_id` 对应来源与 `page`；`paragraph` 明确定义为**该页内从 1 起的段落序号**，同时给稳定 `paragraph_id`（如 `S1:p3:para2`）。有则补 `section`、`figure/table/equation`。跨页证据使用多个证据对象或明确页范围，不伪造单页引文。
 - `evidence_type`：`direct_quote` / `numerical_result` / `figure` / `table` / `equation` / `indirect_inference`。
 - 间接推论在 `minimality_note` 写出推理链，`confidence.level` 不得为 `high`。
@@ -136,7 +139,7 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
   "uncertainty": [],
   "changes": [],
   "created_at": "ISO8601",
-  "produced_by": "nanopublication-skill v1.3"
+  "produced_by": "nanopublication-skill v1.4"
 }
 ```
 
@@ -147,4 +150,4 @@ python /skills/weekly-skill/scripts/validate_np.py /app/output/result.json --cas
 - 最小输入/示意输出：`/skills/weekly-skill/examples/example_task.md`、`example_result.json`；它们是**合成示例，不是正式案例结果**。
 - 20 条拆分与去重示范：`resources/assertion_examples.md`；6 类任务模板：`resources/question_set.md`。
 - 校验器、文档索引器和 TriG 导出器仅用 Python 标准库；PDF 文本提取使用预装 Poppler `pdftotext`，无文本层时使用平台 OCR。
-- 版本 v1.3；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
+- 版本 v1.4；公开仓库链接见提交目录根 `GITHUB_URL.txt`。
